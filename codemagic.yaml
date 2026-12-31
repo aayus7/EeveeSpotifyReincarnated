@@ -1,1 +1,21 @@
+workflows:
+  manual-ios-build:
+    name: Manual iOS Build
+    instance_type: mac_mini_m2
+    max_build_duration: 45
 
+    environment:
+      xcode: 26.3
+
+    triggering:
+      events:
+        - tag
+
+    scripts:
+      - name: Verify macOS and Xcode
+        script: |
+          sw_vers
+          xcodebuild -version
+
+    artifacts:
+      - build/**/*.ipa
